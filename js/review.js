@@ -113,7 +113,7 @@ const Review = (() => {
       feedback.innerHTML = `
         <div class="feedback-wrong">
           <span class="feedback-icon">😢</span> 不正解…
-          <div class="correct-answer">正解: <strong>${w.word}</strong></div>
+          <div class="correct-answer">正解: <strong>${w.word}</strong> <span class="word-phonetic">${w.phonetic || ''}</span></div>
         </div>
       `;
       feedback.classList.add('show');

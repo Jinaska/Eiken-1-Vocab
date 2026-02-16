@@ -96,6 +96,7 @@ const Home = (() => {
         <div class="word-card-top">
           <div class="word-main">
             <span class="word-text">${w.word}</span>
+            <span class="word-phonetic">${w.phonetic || ''}</span>
             <span class="word-pos">${w.partOfSpeech}</span>
           </div>
         </div>

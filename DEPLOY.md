@@ -1,45 +1,30 @@
-# BTS VocabMaster 公開手順
+# BTS VocabMaster GitHub公開手順
 
-このアプリは「静的サイト（Static Site）」として作られているため、以下のサービスを使って無料で簡単に公開できます。ビルドコマンドなどは不要です。
+以下の手順で、作成したアプリをあなたのGitHubアカウントで公開できます。
 
-## 方法1：Vercel（推奨・最も簡単）
-Vercelは非常に高速で、ドラッグ＆ドロップで公開できます。
+## ステップ1：GitHubに新しいリポジトリを作成
+1. ブラウザで [GitHub](https://github.com/new) にアクセスします。
+2. **Repository name** に `bts-vocab-master` （または好きな名前）を入力します。
+3. **Public** を選択します。
+4. "Add a README file" などのチェックボックスは**何もチェックせず**、そのまま **Create repository** ボタンを押します。
 
-1. [Vercel](https://vercel.com/)のアカウントを作成（GitHubアカウントなどがあればすぐログインできます）。
-2. ダッシュボードの「Add New...」→「Project」を選択。
-3. GitHub連携をしていない場合は、CLIツールを使うか、以下の方法を使います：
-   - **Netlify** の方がドラッグ＆ドロップ機能がわかりやすいかもしれません（後述）。
+## ステップ2：コードをプッシュする
+作成後の画面に表示されるコマンドのうち、「**…or push an existing repository from the command line**」にあるコマンドをコピーして、このターミナルで実行します。
 
-### Vercel CLIを使う場合（エンジニア向け）
-ターミナルで以下のコマンドを実行します：
+あなたのユーザー名が `your-username` の場合、コマンドは以下のようになります（これをやる前に、**必ずご自身のGitHub画面のコマンドをコピー**してください）：
+
 ```bash
-npm i -g vercel
-vercel login
-vercel
+git remote add origin https://github.com/your-username/bts-vocab-master.git
+git branch -M main
+git push -u origin main
 ```
-これだけでデプロイが完了し、URLが発行されます。
+※ ユーザー名とパスワード（またはトークン）を聞かれる場合があります。
 
----
+## ステップ3：公開設定 (GitHub Pages)
+1. GitHubのリポジトリページで、上部の **Settings** タブをクリックします。
+2. 左サイドバーの **Pages** をクリックします。
+3. **Source** の下のプルダウンメニューで `None` を `main` に変更します。
+4. フォルダ選択はそのままで（`/(root)`）、**Save** をクリックします。
 
-## 方法2：Netlify（ドラッグ＆ドロップでOK）
-GUIだけで完結する一番簡単な方法です。
-
-1. [Netlify Drop](https://app.netlify.com/drop) にアクセスします（ログインが必要な場合があります）。
-2. 以下のフォルダを**フォルダごと**ブラウザ画面にドラッグ＆ドロップします：
-   - フォルダパス：`/Users/sophie/.gemini/antigravity/playground/vector-eagle`
-3. 数秒でアップロードが完了し、公開URLが発行されます。
-
----
-
-## 方法3：GitHub Pages（GitHubユーザー向け）
-ソースコードをGitHubで管理する場合に便利です。
-
-1. GitHubに新しいリポジトリを作成し、コードをプッシュします。
-2. リポジトリの **Settings** > **Pages** に移動します。
-3. **Source** を `Deploy from a branch` に設定。
-4. **Branch** を `main` (または `master`) / `/(root)` に設定して Save します。
-5. 数分後、`https://<ユーザー名>.github.io/<リポジトリ名>/` で公開されます。
-
-## 注意点
-- **音声機能**：削除済みですので、ブラウザのセキュリティ制限などを気にする必要はありません。
-- **更新**：Netlifyのドラッグ＆ドロップの場合、更新するたびに新しいフォルダをドロップする必要があります。頻繁に更新する場合はGitHub連携をおすすめします。
+## 完了！
+数分待つと、ページ上部に公開URL（例：`https://your-username.github.io/bts-vocab-master/`）が表示されます。そのURLにアクセスすれば、誰でもアプリを利用できます！

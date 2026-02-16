@@ -63,6 +63,7 @@ const Practice = (() => {
         </div>
         <div class="quiz-word">
           <span class="quiz-word-text">${w.word}</span>
+          ${w.phonetic ? `<span class="word-phonetic">${w.phonetic}</span>` : ''}
           <span class="quiz-pos">${w.partOfSpeech}</span>
         </div>
         <div class="choices" id="choices">
